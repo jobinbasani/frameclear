@@ -1,0 +1,9 @@
+{
+  "palette": {
+    "background": "#f5f7f5", "surface": "#ffffff", "ink": "#172923",
+    "muted": "#556660", "primary": "#174a3c", "selected": "#e8f0ea", "border": "#dce4de"
+  },
+  "type": {"family": "system sans", "heading": "2rem", "section": "1rem", "body": "0.95rem"},
+  "radius": {"panel": "14px", "control": "10px", "compact": "8px"},
+  "motion": {"duration": "170ms", "reducedMotion": true}
+}
