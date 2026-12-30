@@ -7,8 +7,19 @@ npm ci
 npm run dev
 ```
 ## Deploy with Docker Compose
+The [GitHub Actions workflow](.github/workflows/publish-image.yml) builds and publishes `ghcr.io/jobinbasani/frameclear:latest` for Linux AMD64 and ARM64 on pushes to `main` (or a manual run on `main`). Each build also has an immutable-by-convention `sha-<full commit SHA>` tag that can be used to pin a deployment.
+
+After the first successful workflow run, deploy or update the image:
 ```sh
-docker compose up -d --build
+docker compose pull
+docker compose up -d
+```
+GHCR packages are private by default. For a private package, authenticate on the server first with `docker login ghcr.io -u jobinbasani` and use a classic personal access token with `read:packages` as the password. Public packages can be pulled without login; review the bundled software's redistribution requirements before making the package public.
+
+To build and test locally instead of pulling from GHCR:
+```sh
+docker build -t frameclear:local .
+docker run --rm -p 8088:80 frameclear:local
 ```
 Open http://localhost:8088 on the server. In Cloudflare Tunnel, configure your chosen public hostname to point at http://YOUR_SERVER_IP:8088 (or http://frameclear:80 on a shared Docker network). HTTPS enables the native share API and service workers. Keep direct port 8088 restricted to the host or trusted LAN; if cloudflared runs on the host, bind the port to 127.0.0.1 instead. Consider Cloudflare Access for family-only use.
 

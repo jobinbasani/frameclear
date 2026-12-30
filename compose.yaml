@@ -1,6 +1,6 @@
 services:
   frameclear:
-    build: .
+    image: ghcr.io/jobinbasani/frameclear:latest
     container_name: frameclear
     ports:
       - "8088:80"
