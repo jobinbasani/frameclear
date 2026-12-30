@@ -21,7 +21,7 @@ To build and test locally instead of pulling from GHCR:
 docker build -t frameclear:local .
 docker run --rm -p 8088:80 frameclear:local
 ```
-Open http://localhost:8088 on the server. In Cloudflare Tunnel, configure your chosen public hostname to point at http://YOUR_SERVER_IP:8088 (or http://frameclear:80 on a shared Docker network). HTTPS enables the native share API and service workers. Keep direct port 8088 restricted to the host or trusted LAN; if cloudflared runs on the host, bind the port to 127.0.0.1 instead. Consider Cloudflare Access for family-only use.
+Open http://localhost:8088 on the server. In Cloudflare Tunnel, configure your chosen public hostname to point at http://YOUR_SERVER_IP:8088 (or http://frameclear:80 on a shared Docker network). HTTPS enables the native share API and service workers. Keep direct port 8088 restricted to the host or trusted LAN; if cloudflared runs on the host, bind the port to 127.0.0.1 instead. Consider Cloudflare Access for family-only use. The web manifest requests credentials so it can load behind Access. Keep Rocket Loader and any other unnecessary script injection disabled for the Frameclear hostname; the app deliberately blocks inline scripts with its Content Security Policy.
 
 ## Workflow
 Choose a video, select 1080p or 720p, optionally split into 30-second parts, convert, download or share individual clips. Download All creates a ZIP. The 1080p preset matches the observed PureStatus x264 settings (medium, CRF 20, maxrate 3800k, bufsize 5700k, high profile level 4.0). 720p uses CRF 20 and 1500k maxrate. No video is sent to Cloudflare or the origin.
